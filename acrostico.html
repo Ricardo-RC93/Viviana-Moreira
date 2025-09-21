@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acróstico para Viviana - Regalo Especial 🌻</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome para iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --amarillo-brillante: #ffd700;
+        --amarillo-suave: #fff8dc;
+        --amarillo-oscuro: #daa520;
+        --verde-natural: #228b22;
+        --rosa-suave: #ffb6c1;
+        --sombra-suave: rgba(255, 215, 0, 0.3);
+        --gradiente-dorado: linear-gradient(45deg, #ffd700, #ffa500, #ff6347);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--amarillo-suave) 0%,
+          #fffacd 50%,
+          #ffe4e1 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        animation: fondoAnimado 10s ease-in-out infinite alternate;
+      }
+
+      @keyframes fondoAnimado {
+        0% {
+          background: linear-gradient(
+            135deg,
+            var(--amarillo-suave) 0%,
+            #fffacd 50%,
+            #ffe4e1 100%
+          );
+        }
+        100% {
+          background: linear-gradient(
+            135deg,
+            #ffe4e1 0%,
+            #fffacd 50%,
+            var(--amarillo-suave) 100%
+          );
+        }
+      }
+
+      .titulo-acrostico {
+        font-family: "Dancing Script", cursive;
+        background: linear-gradient(
+          45deg,
+          var(--amarillo-oscuro),
+          var(--amarillo-brillante),
+          #ffa500,
+          var(--amarillo-brillante),
+          var(--amarillo-oscuro)
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 4px 8px var(--sombra-suave));
+        animation: brillarTitulo 4s ease-in-out infinite alternate,
+          ondularGradiente 6s ease-in-out infinite;
+        position: relative;
+      }
+
+      .titulo-acrostico::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 215, 0, 0.1),
+          transparent
+        );
+        border-radius: 20px;
+        z-index: -1;
+        animation: rotar 15s linear infinite;
+      }
+
+      @keyframes ondularGradiente {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      @keyframes brillarTitulo {
+        from {
+          filter: drop-shadow(0 0 10px var(--amarillo-brillante));
+          transform: scale(1);
+        }
+        to {
+          filter: drop-shadow(0 0 20px var(--amarillo-brillante));
+          transform: scale(1.05);
+        }
+      }
+
+      /* Contenedor del acróstico */
+      .acrostico-container {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 248, 220, 0.9) 50%,
+          rgba(255, 215, 0, 0.1) 100%
+        );
+        backdrop-filter: blur(20px);
+        border: 3px solid;
+        border-image: linear-gradient(
+            45deg,
+            var(--amarillo-brillante),
+            #ffa500,
+            var(--amarillo-brillante)
+          )
+          1;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px var(--sombra-suave),
+          0 0 0 1px rgba(255, 215, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        animation: aparecer 2s ease-out;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .acrostico-container::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: conic-gradient(
+          from 0deg,
+          transparent,
+          rgba(255, 215, 0, 0.1),
+          transparent
+        );
+        animation: rotar 20s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes rotar {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: translateY(100px) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Cada letra del acróstico */
+      .letra-acrostico {
+        font-family: "Playfair Display", serif;
+        font-size: 4rem;
+        font-weight: 700;
+        background: linear-gradient(
+          45deg,
+          var(--amarillo-oscuro),
+          var(--amarillo-brillante),
+          #ffa500
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(3px 3px 6px var(--sombra-suave));
+        animation: saltarLetras 0.8s ease-out forwards;
+        opacity: 0;
+        transform: translateY(50px);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 80px;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .letra-acrostico::before {
+        content: attr(data-letter);
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        color: rgba(255, 215, 0, 0.3);
+        z-index: -1;
+        font-size: inherit;
+      }
+
+      .letra-acrostico::after {
+        content: "";
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.2) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        transition: all 0.3s ease;
+        z-index: -1;
+      }
+
+      .letra-acrostico:hover::after {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .letra-acrostico:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .letra-acrostico:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .letra-acrostico:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .letra-acrostico:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .letra-acrostico:nth-child(5) {
+        animation-delay: 1s;
+      }
+      .letra-acrostico:nth-child(6) {
+        animation-delay: 1.2s;
+      }
+      .letra-acrostico:nth-child(7) {
+        animation-delay: 1.4s;
+      }
+
+      @keyframes saltarLetras {
+        0% {
+          opacity: 0;
+          transform: translateY(50px) scale(0.5);
+        }
+        60% {
+          transform: translateY(-10px) scale(1.1);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Líneas del acróstico */
+      .linea-acrostico {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.3rem;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding: 22px 30px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 248, 220, 0.8) 0%,
+          rgba(255, 255, 255, 0.9) 50%,
+          rgba(255, 215, 0, 0.1) 100%
+        );
+        border-left: 6px solid;
+        border-image: linear-gradient(
+            to bottom,
+            var(--amarillo-brillante),
+            #ffa500
+          )
+          1;
+        border-radius: 0 20px 20px 0;
+        animation: deslizarLineas 1s ease-out forwards;
+        opacity: 0;
+        transform: translateX(-100px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        line-height: 1.6;
+        word-spacing: 2px;
+        position: relative;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+      }
+
+      .linea-acrostico::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          transparent 30%,
+          rgba(255, 215, 0, 0.1) 50%,
+          transparent 70%
+        );
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+        z-index: 0;
+      }
+
+      .linea-acrostico:hover::before {
+        transform: translateX(100%);
+      }
+
+      .linea-acrostico > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .linea-acrostico:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.2) 0%,
+          rgba(255, 255, 255, 0.95) 50%,
+          rgba(255, 215, 0, 0.15) 100%
+        );
+        transform: translateX(15px) scale(1.02);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        border-left-width: 8px;
+      }
+
+      .linea-acrostico strong {
+        font-size: 1.5em;
+        background: linear-gradient(
+          45deg,
+          var(--amarillo-oscuro),
+          var(--amarillo-brillante)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+        margin-right: 8px;
+        filter: drop-shadow(1px 1px 2px rgba(255, 215, 0, 0.3));
+      }
+
+      .linea-acrostico:nth-child(1) {
+        animation-delay: 0.5s;
+      }
+      .linea-acrostico:nth-child(2) {
+        animation-delay: 0.7s;
+      }
+      .linea-acrostico:nth-child(3) {
+        animation-delay: 0.9s;
+      }
+      .linea-acrostico:nth-child(4) {
+        animation-delay: 1.1s;
+      }
+      .linea-acrostico:nth-child(5) {
+        animation-delay: 1.3s;
+      }
+      .linea-acrostico:nth-child(6) {
+        animation-delay: 1.5s;
+      }
+      .linea-acrostico:nth-child(7) {
+        animation-delay: 1.7s;
+      }
+
+      @keyframes deslizarLineas {
+        0% {
+          opacity: 0;
+          transform: translateX(-100px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Flores decorativas flotantes */
+      .flor-decorativa {
+        position: absolute;
+        animation: flotarSuave 8s ease-in-out infinite;
+        opacity: 0.6;
+        pointer-events: none;
+        font-size: 2rem;
+      }
+
+      @keyframes flotarSuave {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+          opacity: 0.6;
+        }
+        25% {
+          transform: translateY(-30px) rotate(5deg);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-15px) rotate(-3deg);
+          opacity: 1;
+        }
+        75% {
+          transform: translateY(-35px) rotate(3deg);
+          opacity: 0.8;
+        }
+      }
+
+      .flor-decorativa:nth-child(1) {
+        top: 5%;
+        left: 5%;
+        animation-delay: -1s;
+      }
+      .flor-decorativa:nth-child(2) {
+        top: 15%;
+        right: 8%;
+        animation-delay: -2s;
+      }
+      .flor-decorativa:nth-child(3) {
+        top: 70%;
+        left: 3%;
+        animation-delay: -3s;
+      }
+      .flor-decorativa:nth-child(4) {
+        bottom: 20%;
+        right: 5%;
+        animation-delay: -4s;
+      }
+      .flor-decorativa:nth-child(5) {
+        bottom: 5%;
+        left: 10%;
+        animation-delay: -5s;
+      }
+      .flor-decorativa:nth-child(6) {
+        top: 40%;
+        left: 2%;
+        animation-delay: -6s;
+      }
+      .flor-decorativa:nth-child(7) {
+        top: 30%;
+        right: 3%;
+        animation-delay: -7s;
+      }
+
+      /* Botón de regreso */
+      .btn-regresar {
+        background: var(--gradiente-dorado);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-weight: 600;
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        animation: pulsoSuave 3s infinite;
+      }
+
+      @keyframes pulsoSuave {
+        0%,
+        100% {
+          box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+          transform: scale(1.02);
+        }
+      }
+
+      .btn-regresar:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 35px rgba(255, 215, 0, 0.8);
+      }
+
+      /* Corazones flotantes */
+      .corazon-flotante {
+        position: absolute;
+        color: var(--rosa-suave);
+        animation: corazonesFlotantes 6s infinite ease-in-out;
+        opacity: 0;
+        font-size: 1.5rem;
+      }
+
+      @keyframes corazonesFlotantes {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(100px) scale(0.5) rotate(0deg);
+        }
+        20% {
+          opacity: 1;
+          transform: translateY(0px) scale(1) rotate(10deg);
+        }
+        80% {
+          opacity: 1;
+          transform: translateY(-80px) scale(1) rotate(-10deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) scale(0.5) rotate(0deg);
+        }
+      }
+
+      /* Efecto de brillo en las letras al hacer hover */
+      .letra-acrostico:hover {
+        color: var(--amarillo-brillante);
+        transform: scale(1.2) rotate(5deg);
+        transition: all 0.3s ease;
+      }
+
+      /* Mensaje final especial */
+      .mensaje-final {
+        font-family: "Dancing Script", cursive;
+        font-size: 2rem;
+        background: linear-gradient(
+          45deg,
+          var(--amarillo-oscuro),
+          var(--amarillo-brillante),
+          #ff6347
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-align: center;
+        margin-top: 40px;
+        animation: aparecerMensaje 2s ease-out 2s forwards;
+        opacity: 0;
+        padding: 20px;
+        border-radius: 15px;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mensaje-final::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 215, 0, 0.2),
+          transparent
+        );
+        animation: brilloMensaje 3s ease-in-out infinite;
+      }
+
+      @keyframes brilloMensaje {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      @keyframes aparecerMensaje {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsivo */
+      @media (max-width: 768px) {
+        .letra-acrostico {
+          font-size: 2.5rem;
+          height: 60px;
+          margin-bottom: 15px;
+        }
+
+        .linea-acrostico {
+          font-size: 1.1rem;
+          padding: 15px 18px;
+          margin-bottom: 18px;
+          line-height: 1.5;
+        }
+
+        .titulo-acrostico {
+          font-size: 3rem;
+        }
+
+        .acrostico-container {
+          padding: 30px 20px !important;
+          margin-bottom: 40px !important;
+        }
+
+        .mensaje-final {
+          font-size: 1.6rem;
+          padding: 0 20px;
+          margin-top: 30px;
+        }
+
+        .btn-regresar {
+          padding: 12px 25px;
+          font-size: 1rem;
+        }
+
+        .flor-decorativa {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .col-md-2,
+        .col-md-10 {
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .letra-acrostico {
+          font-size: 2rem;
+          height: 50px;
+          margin-bottom: 10px;
+        }
+
+        .linea-acrostico {
+          font-size: 1rem;
+          padding: 12px 15px;
+          margin-bottom: 15px;
+          border-left-width: 4px;
+        }
+
+        .titulo-acrostico {
+          font-size: 2.5rem;
+        }
+
+        .acrostico-container {
+          padding: 20px 15px !important;
+          margin-bottom: 30px !important;
+          border-radius: 15px;
+        }
+
+        .mensaje-final {
+          font-size: 1.4rem;
+          padding: 0 15px;
+          margin-top: 25px;
+        }
+
+        .btn-regresar {
+          padding: 10px 20px;
+          font-size: 0.95rem;
+          border-radius: 25px;
+        }
+
+        .flor-decorativa {
+          font-size: 1.2rem;
+        }
+
+        /* Cambiar layout para móvil pequeño */
+        .row.align-items-stretch {
+          flex-direction: column;
+        }
+
+        .d-flex.flex-column.justify-content-between {
+          flex-direction: row !important;
+          justify-content: space-around !important;
+          margin-bottom: 20px;
+        }
+
+        .col-md-10.d-flex.flex-column.justify-content-between {
+          flex-direction: column !important;
+          justify-content: flex-start !important;
+          margin-bottom: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .letra-acrostico {
+          font-size: 1.8rem;
+          height: 45px;
+        }
+
+        .linea-acrostico {
+          font-size: 0.95rem;
+          padding: 10px 12px;
+          margin-bottom: 12px;
+        }
+
+        .titulo-acrostico {
+          font-size: 2.2rem;
+        }
+
+        .mensaje-final {
+          font-size: 1.3rem;
+        }
+
+        .btn-regresar {
+          padding: 8px 18px;
+          font-size: 0.9rem;
+        }
+
+        .container {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Flores decorativas flotantes -->
+    <div class="flor-decorativa">🌻</div>
+    <div class="flor-decorativa">🌼</div>
+    <div class="flor-decorativa">🌺</div>
+    <div class="flor-decorativa">🌸</div>
+    <div class="flor-decorativa">🌻</div>
+    <div class="flor-decorativa">🌼</div>
+    <div class="flor-decorativa">🌹</div>
+
+    <!-- Contenedor para corazones flotantes -->
+    <div id="corazones-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <!-- Título -->
+          <div class="text-center mb-5">
+            <h1 class="titulo-acrostico display-1 mb-4">
+              🌻 Acróstico para VIVIANA 🌻
+            </h1>
+            <p class="fs-4 text-muted">
+              <i class="fas fa-heart text-danger me-2"></i>
+              Un mensaje especial para el amor de mi vida
+              <i class="fas fa-heart text-danger ms-2"></i>
+            </p>
+          </div>
+
+          <!-- Container del acróstico -->
+          <div class="acrostico-container p-5 mb-5">
+            <div class="row align-items-stretch">
+              <!-- Columna de letras -->
+              <div class="col-md-2 d-flex flex-column justify-content-between">
+                <div class="letra-acrostico" data-letter="V">V</div>
+                <div class="letra-acrostico" data-letter="I">I</div>
+                <div class="letra-acrostico" data-letter="V">V</div>
+                <div class="letra-acrostico" data-letter="I">I</div>
+                <div class="letra-acrostico" data-letter="A">A</div>
+                <div class="letra-acrostico" data-letter="N">N</div>
+                <div class="letra-acrostico" data-letter="A">A</div>
+              </div>
+
+              <!-- Columna de frases -->
+              <div class="col-md-10 d-flex flex-column justify-content-between">
+                <div class="linea-acrostico">
+                  <i class="fas fa-crown text-warning me-2"></i>
+                  <strong>V</strong>aliente y decidida, enfrentas cada día con
+                  una sonrisa 💪✨
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-star text-warning me-2"></i>
+                  <strong>I</strong>luminando con tu presencia todos los lugares
+                  donde vas 🌟💛
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-heart text-danger me-2"></i>
+                  <strong>V</strong>erdadera amiga, siempre dispuesta a ayudar y
+                  acompañar 🤝💕
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-gem text-info me-2"></i>
+                  <strong>I</strong>nspiras con tu fortaleza y tu manera de ver
+                  la vida 🌈🦋
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-sun text-warning me-2"></i>
+                  <strong>A</strong>legre y carismática, contagias tu energía
+                  positiva 😊🎉
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-dove text-primary me-2"></i>
+                  <strong>N</strong>oble de corazón, siempre pensando en los
+                  demás 💖🌺
+                </div>
+                <div class="linea-acrostico">
+                  <i class="fas fa-sparkles text-warning me-2"></i>
+                  <strong>A</strong>dmirable en todo lo que haces, eres única e
+                  irreemplazable 👑🌻
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensaje final -->
+          <div class="mensaje-final">
+            "Querida Viviana Maribel Moreira Coello, que estas flores amarillas
+            sean un recordatorio de lo especial que eres" 💐💛
+          </div>
+
+          <!-- Botón de regreso -->
+          <div class="text-center mt-5">
+            <button
+              class="btn btn-regresar btn-lg"
+              onclick="window.location.href='index.html'"
+            >
+              <i class="fas fa-arrow-left me-2"></i>
+              Regresar al jardín de flores
+              <i class="fas fa-home ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 mt-5">
+      <p class="text-muted">
+        <i class="fas fa-heart text-danger"></i>
+        Con mucho cariño - 21 de septiembre de 2025
+        <i class="fas fa-heart text-danger"></i>
+      </p>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Crear corazones flotantes
+      function crearCorazones() {
+        const container = document.getElementById("corazones-container");
+
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            const corazon = document.createElement("div");
+            corazon.className = "corazon-flotante";
+            corazon.innerHTML = ["💛", "💖", "💕", "🌻"][
+              Math.floor(Math.random() * 4)
+            ];
+            corazon.style.left = Math.random() * 100 + "%";
+            corazon.style.animationDelay = Math.random() * 3 + "s";
+
+            container.appendChild(corazon);
+
+            // Eliminar después de la animación
+            setTimeout(() => {
+              if (container.contains(corazon)) {
+                corazon.remove();
+              }
+            }, 6000);
+          }, i * 500);
+        }
+      }
+
+      // Efecto especial al hacer clic en las letras
+      document.querySelectorAll(".letra-acrostico").forEach((letra, index) => {
+        letra.addEventListener("click", function () {
+          // Crear explosión de flores
+          for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+              const flor = document.createElement("div");
+              flor.innerHTML = ["🌻", "🌼", "🌺", "🌸"][
+                Math.floor(Math.random() * 4)
+              ];
+              flor.style.position = "absolute";
+              flor.style.left = this.offsetLeft + Math.random() * 50 + "px";
+              flor.style.top = this.offsetTop + Math.random() * 50 + "px";
+              flor.style.pointerEvents = "none";
+              flor.style.fontSize = "1.5rem";
+              flor.style.animation = "corazonesFlotantes 3s ease-out forwards";
+              flor.style.zIndex = "1000";
+
+              this.parentElement.style.position = "relative";
+              this.parentElement.appendChild(flor);
+
+              setTimeout(() => {
+                if (this.parentElement.contains(flor)) {
+                  flor.remove();
+                }
+              }, 3000);
+            }, i * 100);
+          }
+        });
+      });
+
+      // Inicializar corazones al cargar la página
+      window.addEventListener("load", function () {
+        setTimeout(crearCorazones, 2000);
+
+        // Crear corazones cada 10 segundos
+        setInterval(crearCorazones, 10000);
+      });
+
+      // Efecto de partículas doradas en el cursor
+      document.addEventListener("mousemove", function (e) {
+        if (Math.random() > 0.97) {
+          const particula = document.createElement("div");
+          particula.innerHTML = "✨";
+          particula.style.position = "fixed";
+          particula.style.left = e.clientX + "px";
+          particula.style.top = e.clientY + "px";
+          particula.style.pointerEvents = "none";
+          particula.style.zIndex = "1000";
+          particula.style.fontSize = "14px";
+          particula.style.animation = "corazonesFlotantes 2s ease-out forwards";
+
+          document.body.appendChild(particula);
+
+          setTimeout(() => {
+            if (document.body.contains(particula)) {
+              particula.remove();
+            }
+          }, 2000);
+        }
+      });
+
+      // Animación especial para las líneas del acróstico
+      document.querySelectorAll(".linea-acrostico").forEach((linea, index) => {
+        linea.addEventListener("mouseenter", function () {
+          this.style.transform = "translateX(20px) scale(1.02)";
+          this.style.borderLeftColor = "#FF6347";
+        });
+
+        linea.addEventListener("mouseleave", function () {
+          this.style.transform = "translateX(0) scale(1)";
+          this.style.borderLeftColor = "var(--amarillo-brillante)";
+        });
+      });
+    </script>
+  </body>
+</html>

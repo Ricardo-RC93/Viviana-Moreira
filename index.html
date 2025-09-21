@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flores Amarillas - Regalo Especial 🌻</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome para iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --amarillo-brillante: #ffd700;
+        --amarillo-suave: #fff8dc;
+        --amarillo-oscuro: #daa520;
+        --verde-natural: #228b22;
+        --sombra-suave: rgba(255, 215, 0, 0.3);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--amarillo-suave) 0%,
+          #fffacd 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .titulo-principal {
+        font-family: "Dancing Script", cursive;
+        color: var(--amarillo-oscuro);
+        text-shadow: 2px 2px 4px var(--sombra-suave);
+        animation: brillar 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes brillar {
+        from {
+          text-shadow: 2px 2px 4px var(--sombra-suave);
+        }
+        to {
+          text-shadow: 4px 4px 12px var(--sombra-suave),
+            0 0 20px var(--amarillo-brillante);
+        }
+      }
+
+      /* Animación de flores flotantes */
+      .flor-flotante {
+        position: absolute;
+        animation: flotar 6s ease-in-out infinite;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      @keyframes flotar {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(-3deg);
+        }
+        75% {
+          transform: translateY(-25px) rotate(3deg);
+        }
+      }
+
+      .flor-flotante:nth-child(1) {
+        top: 10%;
+        left: 10%;
+        animation-delay: -0.5s;
+        font-size: 2rem;
+      }
+      .flor-flotante:nth-child(2) {
+        top: 20%;
+        right: 15%;
+        animation-delay: -1s;
+        font-size: 1.5rem;
+      }
+      .flor-flotante:nth-child(3) {
+        top: 60%;
+        left: 5%;
+        animation-delay: -1.5s;
+        font-size: 2.5rem;
+      }
+      .flor-flotante:nth-child(4) {
+        bottom: 30%;
+        right: 10%;
+        animation-delay: -2s;
+        font-size: 1.8rem;
+      }
+      .flor-flotante:nth-child(5) {
+        bottom: 10%;
+        left: 20%;
+        animation-delay: -2.5s;
+        font-size: 2.2rem;
+      }
+
+      /* Tarjeta principal con efecto glassmorphism */
+      .tarjeta-regalo {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px var(--sombra-suave);
+        animation: aparecer 2s ease-out;
+        transition: transform 0.3s ease;
+      }
+
+      .tarjeta-regalo:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px var(--sombra-suave);
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Animación de flores en el jardín */
+      .flor-jardin {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .flor-jardin:hover {
+        transform: scale(1.2) rotate(10deg);
+        filter: drop-shadow(0 4px 8px var(--sombra-suave));
+      }
+
+      /* Efecto de pulso para el botón */
+      .btn-regalo {
+        background: linear-gradient(
+          45deg,
+          var(--amarillo-brillante),
+          var(--amarillo-oscuro)
+        );
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-weight: 600;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+        animation: pulso 2s infinite;
+      }
+
+      @keyframes pulso {
+        0%,
+        100% {
+          box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        50% {
+          box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+      }
+
+      .btn-regalo:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.8);
+      }
+
+      /* Mensaje especial con efecto de escritura */
+      .mensaje-especial {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.5rem;
+        color: var(--amarillo-oscuro);
+        opacity: 0;
+        animation: escribir 4s ease-out 1s forwards;
+      }
+
+      @keyframes escribir {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Partículas doradas */
+      .particula {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--amarillo-brillante);
+        border-radius: 50%;
+        animation: particula 3s infinite linear;
+        opacity: 0;
+      }
+
+      @keyframes particula {
+        0% {
+          opacity: 1;
+          transform: translateY(100vh) scale(0);
+        }
+        10% {
+          opacity: 1;
+          transform: translateY(90vh) scale(1);
+        }
+        90% {
+          opacity: 1;
+          transform: translateY(-10vh) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-20vh) scale(0);
+        }
+      }
+
+      /* Responsivo */
+      @media (max-width: 768px) {
+        .titulo-principal {
+          font-size: 3rem;
+        }
+
+        .titulo-principal.h1 {
+          font-size: 2.5rem;
+        }
+
+        .flor-flotante {
+          font-size: 1.5rem !important;
+        }
+
+        .tarjeta-regalo {
+          padding: 30px 20px !important;
+        }
+
+        .mensaje-especial {
+          font-size: 1.3rem;
+        }
+
+        .btn-regalo {
+          padding: 10px 25px;
+          font-size: 1rem;
+        }
+
+        .jardin-flores .col-4,
+        .jardin-flores .col-3 {
+          margin-bottom: 10px;
+        }
+
+        .img-fluid {
+          width: 150px !important;
+          height: 150px !important;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .titulo-principal {
+          font-size: 2.5rem;
+        }
+
+        .titulo-principal.h1 {
+          font-size: 2rem;
+        }
+
+        .tarjeta-regalo {
+          padding: 20px 15px !important;
+          margin-bottom: 30px !important;
+        }
+
+        .mensaje-especial {
+          font-size: 1.2rem;
+          padding: 0 15px;
+        }
+
+        .btn-regalo {
+          padding: 8px 20px;
+          font-size: 0.95rem;
+        }
+
+        .img-fluid {
+          width: 120px !important;
+          height: 120px !important;
+        }
+
+        .flor-jardin {
+          font-size: 3rem !important;
+        }
+
+        .lead {
+          font-size: 1.1rem;
+        }
+
+        .h1 {
+          font-size: 1.8rem !important;
+        }
+
+        .container-fluid {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .titulo-principal {
+          font-size: 2.2rem;
+        }
+
+        .titulo-principal.h1 {
+          font-size: 1.8rem;
+        }
+
+        .mensaje-especial {
+          font-size: 1.1rem;
+        }
+
+        .btn-regalo {
+          padding: 6px 18px;
+          font-size: 0.9rem;
+        }
+
+        .img-fluid {
+          width: 100px !important;
+          height: 100px !important;
+        }
+
+        .flor-jardin {
+          font-size: 2.5rem !important;
+        }
+
+        .lead {
+          font-size: 1rem;
+        }
+
+        .tarjeta-regalo {
+          border-radius: 15px;
+        }
+      }
+
+      /* Efecto de corazones */
+      .corazon {
+        position: absolute;
+        color: #ffb6c1;
+        animation: corazones 4s infinite ease-in-out;
+        opacity: 0;
+      }
+
+      @keyframes corazones {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(0) scale(0.5);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-50px) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Flores flotantes de fondo -->
+    <div class="flor-flotante">🌻</div>
+    <div class="flor-flotante">🌼</div>
+    <div class="flor-flotante">🌻</div>
+    <div class="flor-flotante">🌼</div>
+    <div class="flor-flotante">🌻</div>
+
+    <!-- Partículas doradas -->
+    <div id="particulas-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="container-fluid py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <!-- Título principal -->
+          <div class="text-center mb-5">
+            <h1 class="titulo-principal display-2 mb-3">
+              <i class="fas fa-heart text-danger me-3"></i>
+              Flores Amarillas
+              <i class="fas fa-heart text-danger ms-3"></i>
+            </h1>
+            <h2 class="titulo-principal h1 text-warning mb-3">
+              Para Viviana Maribel Moreira Coello
+            </h2>
+            <p class="mensaje-especial">
+              "Un regalo especial para una persona muy especial"
+            </p>
+          </div>
+
+          <!-- Tarjeta principal -->
+          <div class="tarjeta-regalo p-5 mb-5">
+            <div class="row align-items-center">
+              <div class="col-md-6 text-center">
+                <div class="mb-4">
+                  <h2 class="h1 text-warning mb-3">
+                    <i class="fas fa-gift me-2"></i>
+                    ¡Para Ti, Viviana!
+                  </h2>
+                  <p class="lead text-dark">
+                    Las flores amarillas simbolizan alegría, amistad y buenos
+                    deseos. Este ramo digital está hecho con mucho cariño
+                    especialmente para ti, mi amor Viviana Maribel.
+                  </p>
+                </div>
+
+                <button
+                  class="btn btn-regalo btn-lg"
+                  onclick="window.location.href='acrostico.html'"
+                >
+                  <i class="fas fa-magic me-2"></i>
+                  Abrir Regalo
+                </button>
+              </div>
+
+              <div class="col-md-6">
+                <div class="text-center">
+                  <!-- Imagen de Viviana -->
+                  <div class="mb-4">
+                    <img
+                      src="foto1 (2).jpeg"
+                      alt="Viviana Maribel Moreira Coello"
+                      class="img-fluid rounded-circle shadow-lg"
+                      style="
+                        width: 200px;
+                        height: 200px;
+                        object-fit: cover;
+                        border: 5px solid var(--amarillo-brillante);
+                        animation: brillar 3s ease-in-out infinite alternate;
+                      "
+                    />
+                    <p class="mt-2 text-warning fw-bold">Viviana Maribel</p>
+                  </div>
+
+                  <div class="jardin-flores mb-4">
+                    <div class="row justify-content-center">
+                      <div class="col-4">
+                        <div class="flor-jardin fs-1 mb-2">🌻</div>
+                      </div>
+                      <div class="col-4">
+                        <div class="flor-jardin fs-1 mb-2">🌼</div>
+                      </div>
+                      <div class="col-4">
+                        <div class="flor-jardin fs-1 mb-2">🌻</div>
+                      </div>
+                    </div>
+                    <div class="row justify-content-center">
+                      <div class="col-3">
+                        <div class="flor-jardin fs-1 mb-2">🌼</div>
+                      </div>
+                      <div class="col-3">
+                        <div class="flor-jardin fs-1 mb-2">🌻</div>
+                      </div>
+                      <div class="col-3">
+                        <div class="flor-jardin fs-1 mb-2">🌼</div>
+                      </div>
+                      <div class="col-3">
+                        <div class="flor-jardin fs-1 mb-2">🌻</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-success fs-5">
+                    <i class="fas fa-leaf me-1"></i>
+                    Ramo de la felicidad
+                    <i class="fas fa-leaf ms-1"></i>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensaje oculto que aparecerá con la sorpresa -->
+          <div
+            id="mensaje-sorpresa"
+            class="tarjeta-regalo p-4 text-center d-none"
+            style="animation: aparecer 1s ease-out"
+          >
+            <h3 class="text-warning mb-3">
+              <i class="fas fa-star me-2"></i>
+              ¡Sorpresa!
+              <i class="fas fa-star ms-2"></i>
+            </h3>
+            <p class="fs-5 text-dark mb-4">
+              "Que estas flores amarillas iluminen tu día como tú iluminas la
+              vida de quienes te rodean. Cada pétalo representa un deseo de
+              felicidad para ti."
+            </p>
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                <div class="d-flex justify-content-center flex-wrap gap-3 mb-4">
+                  <span class="badge bg-warning fs-6 p-2">💛 Alegría</span>
+                  <span class="badge bg-warning fs-6 p-2">🌟 Esperanza</span>
+                  <span class="badge bg-warning fs-6 p-2">☀️ Luz</span>
+                  <span class="badge bg-warning fs-6 p-2">🌈 Felicidad</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4">
+      <p class="text-muted">
+        <i class="fas fa-heart text-danger"></i>
+        Hecho con amor en el 21 de septiembre de 2025
+        <i class="fas fa-heart text-danger"></i>
+      </p>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Función para mostrar la sorpresa
+      function mostrarSorpresa() {
+        const mensaje = document.getElementById("mensaje-sorpresa");
+        mensaje.classList.remove("d-none");
+
+        // Crear efecto de corazones
+        crearCorazones();
+
+        // Crear más partículas
+        crearParticulas();
+
+        // Cambiar el texto del botón
+        event.target.innerHTML =
+          '<i class="fas fa-check me-2"></i>¡Regalo Abierto!';
+        event.target.disabled = true;
+        event.target.style.background =
+          "linear-gradient(45deg, #90EE90, #228B22)";
+      }
+
+      // Crear partículas doradas
+      function crearParticulas() {
+        const container = document.getElementById("particulas-container");
+
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => {
+            const particula = document.createElement("div");
+            particula.className = "particula";
+            particula.style.left = Math.random() * 100 + "%";
+            particula.style.animationDelay = Math.random() * 2 + "s";
+            container.appendChild(particula);
+
+            // Eliminar después de la animación
+            setTimeout(() => {
+              particula.remove();
+            }, 3000);
+          }, i * 200);
+        }
+      }
+
+      // Crear corazones flotantes
+      function crearCorazones() {
+        for (let i = 0; i < 10; i++) {
+          setTimeout(() => {
+            const corazon = document.createElement("div");
+            corazon.className = "corazon";
+            corazon.innerHTML = "💛";
+            corazon.style.left = Math.random() * 100 + "%";
+            corazon.style.top = Math.random() * 100 + "%";
+            corazon.style.fontSize = Math.random() * 1.5 + 1 + "rem";
+            corazon.style.animationDelay = Math.random() * 2 + "s";
+
+            document.body.appendChild(corazon);
+
+            // Eliminar después de la animación
+            setTimeout(() => {
+              corazon.remove();
+            }, 4000);
+          }, i * 300);
+        }
+      }
+
+      // Inicializar partículas al cargar la página
+      window.addEventListener("load", function () {
+        setTimeout(crearParticulas, 1000);
+
+        // Crear partículas cada 8 segundos
+        setInterval(crearParticulas, 8000);
+      });
+
+      // Animación adicional para las flores del jardín
+      document.querySelectorAll(".flor-jardin").forEach((flor, index) => {
+        flor.addEventListener("click", function () {
+          this.style.transform = "scale(1.5) rotate(360deg)";
+          this.style.transition = "all 0.6s ease";
+
+          setTimeout(() => {
+            this.style.transform = "scale(1) rotate(0deg)";
+          }, 600);
+
+          // Crear un mini corazón
+          const miniCorazon = document.createElement("div");
+          miniCorazon.innerHTML = "💛";
+          miniCorazon.style.position = "absolute";
+          miniCorazon.style.left = this.offsetLeft + "px";
+          miniCorazon.style.top = this.offsetTop + "px";
+          miniCorazon.style.pointerEvents = "none";
+          miniCorazon.style.animation = "corazones 2s ease-out forwards";
+          this.parentElement.style.position = "relative";
+          this.parentElement.appendChild(miniCorazon);
+
+          setTimeout(() => miniCorazon.remove(), 2000);
+        });
+      });
+
+      // Efecto de cursor con estrellas
+      document.addEventListener("mousemove", function (e) {
+        if (Math.random() > 0.95) {
+          const estrella = document.createElement("div");
+          estrella.innerHTML = "✨";
+          estrella.style.position = "fixed";
+          estrella.style.left = e.clientX + "px";
+          estrella.style.top = e.clientY + "px";
+          estrella.style.pointerEvents = "none";
+          estrella.style.zIndex = "1000";
+          estrella.style.fontSize = "12px";
+          estrella.style.animation = "particula 2s ease-out forwards";
+
+          document.body.appendChild(estrella);
+
+          setTimeout(() => estrella.remove(), 2000);
+        }
+      });
+    </script>
+  </body>
+</html>
